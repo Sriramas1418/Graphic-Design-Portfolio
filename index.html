@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue-deep:#0a1628;--blue-mid:#112244;--blue-accent:#1a4fa0;--blue-light:#2d7dd2;--blue-pale:#a8c8f0;--white:#ffffff;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.18);--glass-shadow:rgba(10,22,40,0.4);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;overflow-x:hidden;}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,#1a4fa0,transparent 70%);top:-150px;left:-150px;animation:drift1 18s ease-in-out infinite;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,#2d7dd2,transparent 70%);top:30%;right:-100px;animation:drift2 22s ease-in-out infinite;}
+.orb-3{width:400px;height:400px;background:radial-gradient(circle,#0d2a5c,transparent 70%);bottom:0;left:30%;animation:drift3 15s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-60px)}}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.12);}
+
+/* NAV */
+nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:100;padding:14px 36px;border-radius:100px;display:flex;align-items:center;gap:48px;animation:fadeDown .8s ease both;}
+@keyframes fadeDown{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.08em;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.78rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-cta{padding:9px 22px;border-radius:100px;background:var(--blue-accent);border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--blue-light);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 24px 80px;position:relative;z-index:1;}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:24px;animation:fadeUp .9s .3s ease both;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:300;line-height:1.05;letter-spacing:-.01em;margin-bottom:20px;animation:fadeUp .9s .45s ease both;}
+.hero-title em{font-style:italic;color:var(--blue-pale);}
+.hero-sub{font-size:clamp(.85rem,2vw,1rem);color:rgba(255,255,255,.5);font-weight:300;letter-spacing:.06em;max-width:480px;line-height:1.8;margin-bottom:48px;animation:fadeUp .9s .6s ease both;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .75s ease both;}
+.btn-primary{padding:14px 36px;border-radius:100px;background:var(--blue-accent);border:1px solid rgba(45,125,210,.5);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;}
+.btn-primary:hover{background:var(--blue-light);box-shadow:0 0 30px rgba(45,125,210,.4);transform:translateY(-2px);}
+.btn-ghost{padding:14px 36px;border-radius:100px;background:transparent;border:1px solid var(--glass-border);color:rgba(255,255,255,.7);font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);color:var(--white);background:var(--glass-bg);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* SCROLL INDICATOR */
+.scroll-hint{margin-top:80px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.4;animation:fadeUp .9s 1s ease both;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.6));animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.scroll-text{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;}
+
+/* MINI PREVIEWS */
+.previews{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.preview-card{padding:32px 28px;border-radius:20px;cursor:pointer;text-decoration:none;color:var(--white);transition:all .4s;display:block;}
+.preview-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px rgba(10,22,40,.6);}
+.preview-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(168,200,240,.3);line-height:1;margin-bottom:12px;}
+.preview-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;margin-bottom:8px;}
+.preview-desc{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.6;}
+.preview-arrow{margin-top:20px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-pale);}
+
+@media(max-width:768px){nav{gap:20px;padding:12px 20px;}.nav-links{gap:16px;}.previews{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="glass">
+  <a class="nav-logo" href="index.html">Your Name.</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Work</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="login.html" class="nav-cta">Login</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Graphic Designer &amp; Visual Storyteller</p>
+  <h1 class="hero-title">
+    Crafting visuals<br>that <em>speak</em> louder
+  </h1>
+  <p class="hero-sub">
+    Freelance designer bringing ideas to life through clean, intentional design — logos, brand identities &amp; digital assets.
+  </p>
+  <div class="hero-ctas">
+    <a href="portfolio.html" class="btn-primary">View My Work</a>
+    <a href="contact.html" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<div class="previews">
+  <a href="about.html" class="preview-card glass">
+    <div class="preview-num">01</div>
+    <div class="preview-title">About Me</div>
+    <div class="preview-desc">Who I am, my story, tools I use, and what drives my design thinking.</div>
+    <div class="preview-arrow">Explore →</div>
+  </a>
+  <a href="portfolio.html" class="preview-card glass">
+    <div class="preview-num">02</div>
+    <div class="preview-title">My Work</div>
+    <div class="preview-desc">Selected freelance projects — logos, brand identities, posters &amp; more.</div>
+    <div class="preview-arrow">View Projects →</div>
+  </a>
+  <a href="contact.html" class="preview-card glass">
+    <div class="preview-num">03</div>
+    <div class="preview-title">Contact</div>
+    <div class="preview-desc">Open to freelance work and creative collaborations. Let's talk.</div>
+    <div class="preview-arrow">Say Hello →</div>
+  </a>
+</div>
+
+</body>
+</html>

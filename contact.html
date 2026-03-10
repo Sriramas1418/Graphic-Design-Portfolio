@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue-deep:#0a1628;--blue-mid:#112244;--blue-accent:#1a4fa0;--blue-light:#2d7dd2;--blue-pale:#a8c8f0;--white:#ffffff;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.18);--glass-shadow:rgba(10,22,40,0.4);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;overflow-x:hidden;}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,#1a4fa0,transparent 70%);top:-150px;left:-150px;animation:drift1 18s ease-in-out infinite;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,#2d7dd2,transparent 70%);top:30%;right:-100px;animation:drift2 22s ease-in-out infinite;}
+.orb-3{width:400px;height:400px;background:radial-gradient(circle,#0d2a5c,transparent 70%);bottom:0;left:30%;animation:drift3 15s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-60px)}}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.12);}
+nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:100;padding:14px 36px;border-radius:100px;display:flex;align-items:center;gap:48px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.08em;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-cta{padding:9px 22px;border-radius:100px;background:var(--blue-accent);border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--blue-light);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE */
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:160px 24px 100px;}
+.page-eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:16px;animation:fadeUp .8s .2s ease both;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;line-height:1.05;margin-bottom:16px;animation:fadeUp .8s .35s ease both;}
+.page-title em{font-style:italic;color:var(--blue-pale);}
+.page-sub{font-size:.95rem;color:rgba(255,255,255,.45);max-width:500px;line-height:1.7;margin-bottom:80px;animation:fadeUp .8s .5s ease both;}
+
+/* CONTACT GRID */
+.contact-grid{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start;}
+
+/* FORM */
+.form-card{padding:48px;border-radius:24px;animation:fadeUp .8s .6s ease both;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{margin-bottom:24px;}
+label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px;}
+input,textarea,select{width:100%;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--glass-border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:all .3s;resize:none;}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.25);}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-light);background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(45,125,210,.15);}
+select option{background:var(--blue-mid);color:var(--white);}
+.btn-submit{width:100%;padding:15px;border-radius:100px;background:var(--blue-accent);border:1px solid rgba(45,125,210,.5);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:8px;}
+.btn-submit:hover{background:var(--blue-light);box-shadow:0 0 30px rgba(45,125,210,.4);transform:translateY(-1px);}
+.form-note{font-size:.72rem;color:rgba(255,255,255,.25);text-align:center;margin-top:16px;letter-spacing:.06em;}
+
+/* SIDEBAR */
+.contact-sidebar{display:flex;flex-direction:column;gap:20px;animation:fadeUp .8s .7s ease both;}
+.contact-info-card{padding:28px 32px;border-radius:20px;}
+.info-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-light));display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px;}
+.info-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
+.info-val{font-size:.95rem;color:var(--white);}
+.info-val a{color:var(--blue-pale);text-decoration:none;transition:color .3s;}
+.info-val a:hover{color:var(--white);}
+
+.social-card{padding:28px 32px;border-radius:20px;}
+.social-title{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:20px;}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.social-link{padding:12px 16px;border-radius:12px;border:1px solid var(--glass-border);color:rgba(255,255,255,.6);text-decoration:none;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;transition:all .3s;text-align:center;background:rgba(255,255,255,.04);}
+.social-link:hover{color:var(--white);border-color:rgba(255,255,255,.4);background:var(--glass-bg);}
+
+.availability-card{padding:28px 32px;border-radius:20px;}
+.avail-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.avail-status{font-size:.9rem;color:var(--white);font-weight:500;}
+.avail-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.6;}
+
+/* SUCCESS STATE */
+.success-overlay{display:none;text-align:center;padding:60px 40px;}
+.success-overlay.show{display:block;}
+.success-icon{font-size:3rem;margin-bottom:20px;}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;margin-bottom:12px;}
+.success-title em{font-style:italic;color:var(--blue-pale);}
+.success-msg{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.7;}
+
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+@media(max-width:768px){nav{gap:20px;padding:12px 20px;}.nav-links{gap:16px;}.form-card{padding:32px 24px;}}
+</style>
+</head>
+<body>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="glass">
+  <a class="nav-logo" href="index.html">Your Name.</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Work</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <a href="login.html" class="nav-cta">Login</a>
+</nav>
+
+<div class="page">
+
+  <p class="page-eyebrow">Say Hello</p>
+  <h1 class="page-title">Let's create<br>something <em>beautiful</em></h1>
+  <p class="page-sub">Open to small projects, freelance work, and creative collaborations. I'd love to hear about your idea.</p>
+
+  <div class="contact-grid">
+
+    <!-- FORM -->
+    <div class="form-card glass">
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="" disabled selected>Select a category</option>
+            <option>Logo Design</option>
+            <option>Brand Identity</option>
+            <option>Social Media Graphics</option>
+            <option>Print Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell me about your project</label>
+          <textarea rows="5" placeholder="What are you working on? Tell me about your vision, timeline, and budget..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Send Message</button>
+        <p class="form-note">I typically reply within 24–48 hours.</p>
+      </div>
+      <div class="success-overlay" id="successMsg">
+        <div class="success-icon">✦</div>
+        <div class="success-title">Message <em>sent!</em></div>
+        <div class="success-msg">Thank you for reaching out. I'll get back to you within 24–48 hours. Looking forward to hearing more about your project!</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="contact-sidebar">
+
+      <div class="contact-info-card glass">
+        <div class="info-icon">✉</div>
+        <div class="info-label">Email</div>
+        <div class="info-val"><a href="mailto:hello@yourname.com">hello@yourname.com</a></div>
+      </div>
+
+      <div class="contact-info-card glass">
+        <div class="info-icon">📍</div>
+        <div class="info-label">Based In</div>
+        <div class="info-val">Your City, Country</div>
+      </div>
+
+      <div class="availability-card glass">
+        <div class="avail-row">
+          <div class="avail-dot"></div>
+          <div class="avail-status">Available for Freelance</div>
+        </div>
+        <div class="avail-desc">Currently accepting small projects and collaborations. Typical turnaround: 5–10 business days.</div>
+      </div>
+
+      <div class="social-card glass">
+        <div class="social-title">Find Me Online</div>
+        <div class="social-grid">
+          <a href="#" class="social-link">Behance</a>
+          <a href="#" class="social-link">Dribbble</a>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">LinkedIn</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function submitForm(){
+  document.getElementById('formContent').style.display='none';
+  document.getElementById('successMsg').classList.add('show');
+}
+</script>
+</body>
+</html>

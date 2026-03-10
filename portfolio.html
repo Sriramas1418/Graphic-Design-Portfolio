@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue-deep:#0a1628;--blue-mid:#112244;--blue-accent:#1a4fa0;--blue-light:#2d7dd2;--blue-pale:#a8c8f0;--white:#ffffff;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.18);--glass-shadow:rgba(10,22,40,0.4);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;overflow-x:hidden;}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,#1a4fa0,transparent 70%);top:-150px;left:-150px;animation:drift1 18s ease-in-out infinite;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,#2d7dd2,transparent 70%);top:30%;right:-100px;animation:drift2 22s ease-in-out infinite;}
+.orb-3{width:400px;height:400px;background:radial-gradient(circle,#0d2a5c,transparent 70%);bottom:0;left:30%;animation:drift3 15s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-60px)}}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.12);}
+nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:100;padding:14px 36px;border-radius:100px;display:flex;align-items:center;gap:48px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.08em;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-cta{padding:9px 22px;border-radius:100px;background:var(--blue-accent);border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--blue-light);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.page-header{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:160px 24px 60px;}
+.page-eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:16px;animation:fadeUp .8s .2s ease both;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;line-height:1.05;margin-bottom:20px;animation:fadeUp .8s .35s ease both;}
+.page-title em{font-style:italic;color:var(--blue-pale);}
+.page-sub{font-size:.95rem;color:rgba(255,255,255,.45);max-width:500px;line-height:1.7;animation:fadeUp .8s .5s ease both;}
+
+/* FILTER */
+.filter-row{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 48px;display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .8s .6s ease both;}
+.filter-btn{padding:9px 22px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;border:1px solid var(--glass-border);background:transparent;color:rgba(255,255,255,.5);}
+.filter-btn:hover,.filter-btn.active{background:var(--blue-accent);border-color:var(--blue-accent);color:var(--white);box-shadow:0 4px 16px rgba(26,79,160,.4);}
+
+/* GRID */
+.portfolio-grid{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;}
+.project-card{border-radius:20px;overflow:hidden;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s;cursor:pointer;position:relative;animation:fadeUp .8s ease both;}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px rgba(10,22,40,.6);}
+.project-card:nth-child(1){grid-column:span 7;}
+.project-card:nth-child(2){grid-column:span 5;}
+.project-card:nth-child(3){grid-column:span 5;}
+.project-card:nth-child(4){grid-column:span 7;}
+.project-card:nth-child(5){grid-column:span 6;}
+.project-card:nth-child(6){grid-column:span 6;}
+
+.project-thumb{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;}
+.thumb-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.t1{background:linear-gradient(135deg,#0a1628 0%,#1a4fa0 50%,#2d7dd2 100%);}
+.t2{background:linear-gradient(160deg,#112244,#0d2a5c,#1a4fa0);}
+.t3{background:linear-gradient(200deg,#0a1628,#153070,#1e5cb5);}
+.t4{background:linear-gradient(120deg,#112244,#1a4fa0,#a8c8f0 200%);}
+.t5{background:linear-gradient(135deg,#0a1628,#1a4fa0,#2d7dd2);}
+.t6{background:linear-gradient(150deg,#0d2a5c,#112244,#2d7dd2);}
+.shape{position:absolute;border-radius:50%;opacity:.2;}
+.shape-rect{position:absolute;opacity:.15;}
+.thumb-label{position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3.5vw,2rem);font-weight:300;color:rgba(255,255,255,.85);text-align:center;padding:16px;}
+
+/* hover overlay */
+.project-card .overlay{position:absolute;inset:0;background:rgba(10,22,40,.7);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;z-index:10;}
+.project-card:hover .overlay{opacity:1;}
+.overlay-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--white);}
+
+.project-info{padding:20px 24px;}
+.project-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:6px;}
+.project-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;margin-bottom:4px;}
+.project-desc{font-size:.78rem;color:rgba(255,255,255,.45);}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,22,40,.85);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px;}
+.modal-backdrop.open{display:flex;}
+.modal{width:100%;max-width:680px;border-radius:24px;padding:48px;position:relative;animation:fadeUp .4s ease both;}
+.modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.1);border:1px solid var(--glass-border);color:var(--white);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.modal-close:hover{background:rgba(255,255,255,.2);}
+.modal-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:12px;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;margin-bottom:16px;}
+.modal-desc{font-size:.92rem;line-height:1.8;color:rgba(255,255,255,.6);margin-bottom:28px;}
+.modal-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.meta-item .meta-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px;}
+.meta-item .meta-val{font-size:.88rem;color:var(--white);}
+
+@media(max-width:768px){
+  nav{gap:20px;padding:12px 20px;}.nav-links{gap:16px;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .project-card:nth-child(n){grid-column:span 1;}
+  .modal{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="glass">
+  <a class="nav-logo" href="index.html">Your Name.</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html" class="active">Work</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="login.html" class="nav-cta">Login</a>
+</nav>
+
+<div class="page-header">
+  <p class="page-eyebrow">Selected Projects</p>
+  <h1 class="page-title">Work I'm <em>proud of</em></h1>
+  <p class="page-sub">Small projects with big lessons. Each one shaped how I think about design.</p>
+</div>
+
+<div class="filter-row">
+  <button class="filter-btn active" onclick="filterCards('all',this)">All</button>
+  <button class="filter-btn" onclick="filterCards('branding',this)">Branding</button>
+  <button class="filter-btn" onclick="filterCards('logo',this)">Logo</button>
+  <button class="filter-btn" onclick="filterCards('social',this)">Social Media</button>
+  <button class="filter-btn" onclick="filterCards('print',this)">Print</button>
+</div>
+
+<div class="portfolio-grid" id="grid">
+
+  <div class="project-card glass" data-cat="branding" onclick="openModal(0)">
+    <div class="project-thumb">
+      <div class="thumb-art t1">
+        <div class="shape" style="width:200px;height:200px;background:#2d7dd2;top:-40px;right:-40px;"></div>
+        <div class="shape" style="width:120px;height:120px;background:#a8c8f0;bottom:30px;left:40px;"></div>
+        <div class="thumb-label">Brand Identity</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Branding · 2024</div>
+      <div class="project-name">Café Lumière</div>
+      <div class="project-desc">Full brand identity for a local café</div>
+    </div>
+  </div>
+
+  <div class="project-card glass" data-cat="logo" onclick="openModal(1)">
+    <div class="project-thumb">
+      <div class="thumb-art t2">
+        <div class="shape-rect" style="width:180px;height:60px;background:#1a4fa0;transform:rotate(-30deg);top:30%;left:-20px;"></div>
+        <div class="shape" style="width:80px;height:80px;background:#2d7dd2;bottom:20px;right:20px;"></div>
+        <div class="thumb-label">Logo Design</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Logo · 2024</div>
+      <div class="project-name">Nova Studio</div>
+      <div class="project-desc">Minimal wordmark for a creative studio</div>
+    </div>
+  </div>
+
+  <div class="project-card glass" data-cat="social" onclick="openModal(2)">
+    <div class="project-thumb">
+      <div class="thumb-art t3">
+        <div class="shape" style="width:150px;height:150px;background:#a8c8f0;top:20px;right:20px;"></div>
+        <div class="shape" style="width:90px;height:90px;background:#2d7dd2;bottom:-20px;left:60px;"></div>
+        <div class="thumb-label">Social Media</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Social · 2024</div>
+      <div class="project-name">FitLife Pack</div>
+      <div class="project-desc">Instagram templates for a fitness brand</div>
+    </div>
+  </div>
+
+  <div class="project-card glass" data-cat="print" onclick="openModal(3)">
+    <div class="project-thumb">
+      <div class="thumb-art t4">
+        <div class="shape" style="width:220px;height:220px;background:#1a4fa0;top:-80px;left:-30px;"></div>
+        <div class="shape-rect" style="width:100px;height:100px;background:#a8c8f0;border-radius:8px;transform:rotate(20deg);bottom:20px;right:80px;"></div>
+        <div class="thumb-label">Poster Design</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Print · 2023</div>
+      <div class="project-name">Jazz Night</div>
+      <div class="project-desc">Event poster for a local music evening</div>
+    </div>
+  </div>
+
+  <div class="project-card glass" data-cat="branding" onclick="openModal(4)">
+    <div class="project-thumb">
+      <div class="thumb-art t5">
+        <div class="shape" style="width:160px;height:160px;background:#2d7dd2;top:-30px;right:20px;"></div>
+        <div class="shape" style="width:80px;height:80px;background:#a8c8f0;bottom:30px;left:30px;"></div>
+        <div class="thumb-label">Stationery</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Branding · 2023</div>
+      <div class="project-name">Maison Consulting</div>
+      <div class="project-desc">Business cards &amp; brand collateral</div>
+    </div>
+  </div>
+
+  <div class="project-card glass" data-cat="logo" onclick="openModal(5)">
+    <div class="project-thumb">
+      <div class="thumb-art t6">
+        <div class="shape-rect" style="width:120px;height:120px;background:#1a4fa0;border-radius:12px;transform:rotate(15deg);top:20px;left:20px;"></div>
+        <div class="shape" style="width:100px;height:100px;background:#2d7dd2;bottom:10px;right:30px;"></div>
+        <div class="thumb-label">Icon Design</div>
+      </div>
+    </div>
+    <div class="overlay"><span class="overlay-text">View Project</span></div>
+    <div class="project-info">
+      <div class="project-tag">Logo · 2023</div>
+      <div class="project-name">Spark App</div>
+      <div class="project-desc">App icon &amp; logo for a productivity tool</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="modal glass" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-tag" id="m-tag"></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-desc" id="m-desc"></div>
+    <div class="modal-meta">
+      <div class="meta-item"><div class="meta-label">Category</div><div class="meta-val" id="m-cat"></div></div>
+      <div class="meta-item"><div class="meta-label">Year</div><div class="meta-val" id="m-year"></div></div>
+      <div class="meta-item"><div class="meta-label">Tools Used</div><div class="meta-val" id="m-tools"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {tag:'Branding · 2024',title:'Café Lumière',desc:'A full brand identity project for a cozy local café. Developed the logo, color palette, typography system, and brand guidelines. The client wanted something warm yet modern.',cat:'Branding',year:'2024',tools:'Illustrator, Photoshop'},
+  {tag:'Logo Design · 2024',title:'Nova Studio',desc:'Designed a clean, minimal wordmark for a creative studio. The challenge was making something versatile enough to work across digital and print. Went through 12 iterations.',cat:'Logo',year:'2024',tools:'Adobe Illustrator'},
+  {tag:'Social Media · 2024',title:'FitLife Pack',desc:'A set of Instagram post templates for a fitness influencer. Designed 15 reusable templates covering workout tips, nutrition facts, and motivational quotes.',cat:'Social Media',year:'2024',tools:'Canva, Photoshop'},
+  {tag:'Print Design · 2023',title:'Jazz Night',desc:'An event poster for a local jazz evening. Focused on strong typographic hierarchy and a moody color palette. Printed in A2 format and displayed around the venue.',cat:'Print',year:'2023',tools:'Illustrator'},
+  {tag:'Branding · 2023',title:'Maison Consulting',desc:'Business cards, letterhead, and brand collateral for a small consulting firm. Kept the visual language refined and professional while remaining approachable.',cat:'Branding',year:'2023',tools:'Illustrator, InDesign'},
+  {tag:'Logo Design · 2023',title:'Spark App',desc:'App icon and logo design for a productivity tool concept. Focused on creating something immediately recognizable at small sizes while still working at large scale.',cat:'Logo',year:'2023',tools:'Illustrator, Figma'},
+];
+
+function openModal(i){
+  const p=projects[i];
+  document.getElementById('m-tag').textContent=p.tag;
+  document.getElementById('m-title').textContent=p.title;
+  document.getElementById('m-desc').textContent=p.desc;
+  document.getElementById('m-cat').textContent=p.cat;
+  document.getElementById('m-year').textContent=p.year;
+  document.getElementById('m-tools').textContent=p.tools;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal')||e.target.classList.contains('modal-close')){
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+function filterCards(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+</script>
+</body>
+</html>
